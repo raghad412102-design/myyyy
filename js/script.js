@@ -5,15 +5,34 @@ const magicBtn = document.getElementById('magicBtn');
 const hideBtn = document.getElementById('hideBtn');
 const bgSound = document.getElementById('bgSound');
 
-const totalRows = 6;
-const totalCols = 8;
+let totalRows = 6;
+let totalCols = 8;
+
+// دالة لتحديث عدد الصفوف والأعمدة بناءً على مقاس شاشة الجهاز الحالية
+function updateGridDimensions() {
+    const width = window.innerWidth;
+    if (width < 768) { // الجوال
+        totalRows = 12;
+        totalCols = 4;
+    } else if (width < 1024) { // الآيباد
+        totalRows = 8;
+        totalCols = 6;
+    } else { // اللاب توب والشاشات الكبيرة
+        totalRows = 6;
+        totalCols = 8;
+    }
+}
+
+updateGridDimensions();
+
 const totalStickers = totalRows * totalCols;
 let stickersArray = [];
 let canClickBackground = true;
 
 for (let i = 0; i < totalStickers; i++) {
     const sticker = document.createElement('div');
-    sticker.className = "bg-white/10 backdrop-blur-md border border-white/20 rounded-xl flex justify-center items-center text-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.2)] opacity-0 scale-50 transition-all duration-700 ease-[cubic-bezier(0.175,0.885,0.32,1.275)]";
+    // تصغير حجم الخط قليلاً على الجوال (text-2xl للـجوال و text-3xl للشاشات الأكبر)
+    sticker.className = "bg-white/10 backdrop-blur-md border border-white/20 rounded-xl flex justify-center items-center text-2xl md:text-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.2)] opacity-0 scale-50 transition-all duration-700 ease-[cubic-bezier(0.175,0.885,0.32,1.275)]";
     sticker.innerText = emojis[Math.floor(Math.random() * emojis.length)];
     matrixGrid.appendChild(sticker);
     stickersArray.push(sticker);
@@ -26,7 +45,6 @@ magicBtn.addEventListener('click', (e) => {
 
     bgSound.currentTime = 0;
     bgSound.play().catch(err => {
-        console.log("استمر في اللعب، تم تجاوز قيود المتصفح للصوت تم التشغيل بنجاح.");
         bgSound.muted = false;
         bgSound.play();
     });
